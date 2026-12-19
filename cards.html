@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR cards</title>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#1F1A1C;font:16px/1.5 "Geist",system-ui,sans-serif}
+.tip{text-align:center;padding:18px;color:#5E5559}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:880px;margin:0 auto;padding:0 16px 24px}
+.q{border:2px solid #ECE5E1;border-radius:22px;padding:24px 18px;text-align:center;display:grid;gap:10px;justify-items:center;break-inside:avoid}
+.q h2{font-family:"Outfit",sans-serif;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.1;margin:0}
+.q h2 em{color:#B8405E}
+.q svg{width:180px;height:180px}
+.q p{margin:0}
+@media print{.tip{display:none}}
+</style>
+</head>
+<body>
+<p class="tip">Print this page and cut out the cards for the tables.</p>
+<div class="sheet" id="sheet"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+  const url = "https://mainul009.github.io/sarah-birthday/";
+  const name = "Sarah";
+  const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+  const svg = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  for (let i = 0; i < 4; i++) {
+    const c = document.createElement('div'); c.className = 'q';
+    const h = document.createElement('h2');
+    const em = document.createElement('em'); em.textContent = name;
+    h.append("It's ", em, "'s birthday!");
+    const box = document.createElement('div'); box.innerHTML = svg;
+    const p = document.createElement('p'); p.textContent = 'Scan to share your photos and videos from tonight';
+    c.append(h, box, p);
+    document.getElementById('sheet').append(c);
+  }
+}
+</script>
+</body>
+</html>
