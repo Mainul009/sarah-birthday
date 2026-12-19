@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share your photos for Sarah's birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F6;--panel:#FFFFFF;--ink:#1F1A1C;--soft:#5E5559;--faint:#8C8287;--line:#ECE5E1;--rose:#B8405E;--rose-ink:#962F4A;--rose-wash:#F8ECEF;--ok:#2F6F57;--err:#A3302B;--ease:cubic-bezier(0.16,1,0.3,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.page{max-width:1200px;margin:0 auto;min-height:100dvh;padding:28px 20px 48px;display:grid;gap:40px;align-content:start}
+@media(min-width:900px){.page{grid-template-columns:5fr 6fr;gap:72px;padding:64px 48px;align-items:center}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rose);animation:breathe 2.6s var(--ease) infinite}
+h1{font-family:"Outfit",sans-serif;font-weight:600;font-size:clamp(38px,6vw,60px);line-height:1;letter-spacing:-0.03em;margin:18px 0 0}
+h1 span{color:var(--rose)}
+.lede{color:var(--soft);max-width:44ch;margin:18px 0 0}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:none;gap:0;border-top:1px solid var(--line)}
+@media(min-width:900px){.steps{display:grid}}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.steps b{color:var(--ink);font-weight:600}
+.steps svg{margin-top:2px}
+.stage{position:relative}
+.frames{display:none}
+@media(min-width:900px){.frames{display:block;position:absolute;inset:-40px -24px auto auto;width:180px;height:180px;pointer-events:none}}
+.frame{position:absolute;width:120px;height:140px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 8px 26px;box-shadow:0 18px 30px -18px rgba(120,60,80,.35)}
+.frame i{display:block;width:100%;height:100%;border-radius:3px}
+.f1{right:40px;top:30px;transform:rotate(-9deg);animation:float1 7s ease-in-out infinite}
+.f1 i{background:#EBD9DE}
+.f2{right:0;top:0;transform:rotate(7deg);animation:float2 8s ease-in-out infinite}
+.f2 i{background:#E7E0D4}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 60px -30px rgba(120,60,80,.22),inset 0 1px 0 rgba(255,255,255,.8)}
+@media(min-width:900px){.panel{padding:32px}}
+.drop{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;border:1.5px dashed #DCCFD3;border-radius:20px;padding:20px;cursor:pointer;background:#FDFBFA;transition:background .3s var(--ease),border-color .3s var(--ease),transform .2s var(--ease)}
+.drop:hover{background:var(--rose-wash);border-color:var(--rose)}
+.drop:active{transform:scale(.99)}
+.drop:focus-within{outline:3px solid #E9B9C6;outline-offset:3px}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--rose-wash);display:grid;place-items:center}
+.drop strong{display:block;font-family:"Outfit",sans-serif;font-weight:600;font-size:18px;letter-spacing:-0.01em;color:var(--ink)}
+.drop small{display:block;font-size:14px;color:var(--faint)}
+.hidden{display:none!important}
+.empty{margin:18px 0 0;padding:18px;border-radius:16px;background:#FBF8F6;color:var(--faint);font-size:14px;text-align:left}
+.list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:16px;animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms)}
+.thumb{width:48px;height:48px;border-radius:11px;object-fit:cover;background:var(--line);display:grid;place-items:center}
+.meta{display:grid;gap:2px}
+.nm{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sz{font-size:12px;color:var(--faint)}
+.bar{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--rose);border-radius:9px}
+.sending .bar i{width:2%;transition:width .4s var(--ease)}
+.ok .bar i{width:100%;background:var(--ok);transition:width .4s var(--ease)}
+.bad .bar i{width:100%;background:var(--err)}
+.st{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#F4EFEC;color:var(--soft);white-space:nowrap;display:inline-flex;gap:5px;align-items:center}
+.ok .st{background:#E6F1EC;color:var(--ok)}
+.bad .st{background:#F8E6E4;color:var(--err)}
+.fields{display:grid;gap:16px;margin:22px 0}
+.field{display:grid;gap:8px}
+label{font-size:14px;font-weight:600}
+.help{font-size:12px;color:var(--faint);margin:0}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:13px 15px;border:1px solid #DED5D1;border-radius:14px;color:var(--ink);background:#fff;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+input:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px #F3D9E0}
+textarea{resize:vertical;min-height:96px}
+button{font:inherit;font-family:"Outfit",sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.01em;border:0;border-radius:16px;padding:15px 22px;min-height:52px;width:100%;cursor:pointer;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s var(--ease),background .3s var(--ease)}
+button:hover{background:#3A3135}
+button:active{transform:translateY(1px) scale(.985)}
+button:disabled{background:#CFC6C9;cursor:not-allowed;transform:none}
+button:focus-visible{outline:3px solid #E9B9C6;outline-offset:3px}
+.msg{margin:12px 0 0;font-size:14px;font-weight:500;min-height:1.4em}
+.msg.err{color:var(--err)}
+.thanks{display:grid;gap:12px;justify-items:start}
+.thanks h2{font-family:"Outfit",sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.02em;line-height:1.05;margin:0}
+.thanks p{margin:0;color:var(--soft)}
+.seal{width:56px;height:56px;border-radius:18px;background:#E6F1EC;display:grid;place-items:center;animation:pop .6s var(--ease) both}
+.foot{font-size:13px;color:var(--faint);margin:18px 2px 0}
+.in{animation:rise .7s var(--ease) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes breathe{50%{transform:scale(1.5);opacity:.55}}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@keyframes float1{50%{transform:rotate(-7deg) translateY(-8px)}}
+@keyframes float2{50%{transform:rotate(9deg) translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<section>
+<div class="tag in"><span class="dot" aria-hidden="true"></span>Private photo album</div>
+<h1 class="in d1">Happy birthday, <span>Sarah</span>.</h1>
+<p class="lede in d2">Add the photos and videos you took tonight. They go straight into an album only Sarah can open. No app, no sign-up.</p>
+<ol class="steps in d3">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8405E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span><b>Pick your shots.</b> Photos and videos, full quality.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8405E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span><b>Sign it if you like.</b> Your name and a short message.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8405E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span><b>Send.</b> Keep the page open until each one says Sent.</span></li>
+</ol>
+</section>
+
+<section class="stage in d4">
+<div class="frames" aria-hidden="true"><div class="frame f1"><i></i></div><div class="frame f2"><i></i></div></div>
+<div class="panel" id="formCard">
+<form id="form" novalidate>
+<label class="drop" for="files">
+<span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8405E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></span>
+<span><strong>Choose photos or videos</strong><small>Up to 500 MB each</small></span>
+</label>
+<input id="files" type="file" accept="image/*,video/*" multiple class="hidden">
+<p class="empty" id="empty">Nothing picked yet. Tap above and choose as many as you like.</p>
+<ul class="list" id="list" aria-live="polite"></ul>
+<div class="fields">
+<div class="field"><label for="from">Your name</label><input id="from" maxlength="60" autocomplete="name" placeholder="Optional"><p class="help">So Sarah knows who took them.</p></div>
+<div class="field"><label for="wish">Birthday message</label><textarea id="wish" rows="3" maxlength="500" placeholder="Optional"></textarea></div>
+</div>
+<button type="submit" id="send" disabled>Send to the album</button>
+<p class="msg" id="msg" role="status"></p>
+</form>
+</div>
+
+<div class="panel thanks hidden" id="thanks">
+<div class="seal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>Thank you.</h2>
+<p id="thanksText"></p>
+<button type="button" id="more">Add more</button>
+</div>
+<p class="foot">Only Sarah can see the album.</p>
+</section>
+</main>
+<script>
+{
+const MAX = 500 * 1024 * 1024;
+const $ = (id) => document.getElementById(id);
+const CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let picked = [];
+const mb = (b) => (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
+function setStatus(p, cls, text, icon) {
+p.li.classList.remove('sending', 'ok', 'bad');
+if (cls) p.li.classList.add(cls);
+p.st.textContent = text;
+if (icon) p.st.insertAdjacentHTML('afterbegin', icon);
+}
+function add(files) {
+for (const f of files) {
+if (!/^(image|video)\//.test(f.type)) continue;
+if (picked.some((p) => p.file.name === f.name && p.file.size === f.size)) continue;
+const li = document.createElement('li');
+li.style.setProperty('--i', picked.length % 8);
+let th;
+if (f.type.startsWith('image/')) { th = document.createElement('img'); th.src = URL.createObjectURL(f); th.alt = ''; th.className = 'thumb'; }
+else { th = document.createElement('div'); th.className = 'thumb'; th.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C8287" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>'; }
+const meta = document.createElement('div'); meta.className = 'meta';
+const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = f.name;
+const sz = document.createElement('span'); sz.className = 'sz'; sz.textContent = mb(f.size);
+const bar = document.createElement('div'); bar.className = 'bar'; bar.append(document.createElement('i'));
+meta.append(nm, sz, bar);
+const st = document.createElement('span'); st.className = 'st';
+li.append(th, meta, st);
+$('list').append(li);
+const p = { file: f, li, st, ok: f.size <= MAX, sent: false };
+if (p.ok) setStatus(p, '', 'Ready'); else setStatus(p, 'bad', 'Over ' + 500 + ' MB');
+picked.push(p);
+}
+$('empty').classList.toggle('hidden', picked.length > 0);
+$('send').disabled = !picked.some((p) => p.ok && !p.sent);
+}
+$('files').addEventListener('change', (e) => { add(e.target.files); e.target.value = ''; });
+const CHUNK = 4 * 1024 * 1024;
+const API = "https://script.google.com/macros/s/AKfycbxdvhSJ3XtzVLqDRy0oJ8HdW27WOUngBz7DUg8wHfmU_PLCnD75pKfcDsG7-BCRy1KVaw/exec";
+async function call(body) {
+let last;
+for (let i = 0; i < 3; i++) {
+try {
+const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+const j = await r.json();
+if (!j.ok) throw Object.assign(new Error(j.error || 'failed'), { fatal: true });
+return j;
+} catch (e) { if (e.fatal) throw e; last = e; await new Promise((r) => setTimeout(r, 1500 * (i + 1))); }
+}
+throw last;
+}
+function read(blob) {
+return new Promise((res, rej) => {
+const r = new FileReader();
+r.onload = () => res(String(r.result).split(',')[1] || '');
+r.onerror = rej;
+r.readAsDataURL(blob);
+});
+}
+async function send(p, from, wish) {
+setStatus(p, 'sending', 'Sending');
+const fill = p.li.querySelector('.bar i');
+const f = p.file;
+try {
+const { token } = await call({ action: 'start', name: f.name, type: f.type, size: f.size, from, wish });
+let start = 0, done = false;
+while (!done) {
+const piece = f.slice(start, Math.min(start + CHUNK, f.size));
+done = (await call({ action: 'chunk', token, b64: await read(piece), start })).done;
+start += piece.size;
+const pct = Math.round(start / f.size * 100);
+fill.style.width = pct + '%';
+if (!done) p.st.textContent = pct + '%';
+if (start >= f.size && !done) throw new Error('incomplete');
+}
+p.sent = true; setStatus(p, 'ok', 'Sent', CHECK); return true;
+} catch (e) {
+fill.style.width = '';
+setStatus(p, 'bad', 'Failed'); return false;
+}
+}
+$('form').addEventListener('submit', async (e) => {
+e.preventDefault();
+const todo = picked.filter((p) => p.ok && !p.sent);
+if (!todo.length) return;
+$('send').disabled = true;
+$('msg').className = 'msg';
+$('msg').textContent = 'Uploading ' + todo.length + (todo.length === 1 ? ' file' : ' files') + '. Keep this page open.';
+const from = $('from').value.trim(), wish = $('wish').value.trim();
+let done = 0;
+for (const p of todo) { if (await send(p, from, wish)) done++; }
+const failed = todo.length - done;
+if (failed) {
+$('msg').className = 'msg err';
+$('msg').textContent = done + ' sent, ' + failed + ' didn’t go through. Check your signal and tap Send again.';
+$('send').disabled = false;
+} else {
+$('thanksText').textContent = done + (done === 1 ? ' file is' : ' files are') + ' now in the album. ' + "Sarah" + ' will love these.';
+$('formCard').classList.add('hidden');
+$('thanks').classList.remove('hidden');
+}
+});
+$('more').addEventListener('click', () => {
+picked = []; $('list').replaceChildren(); $('msg').textContent = ''; $('send').disabled = true;
+$('empty').classList.remove('hidden');
+$('thanks').classList.add('hidden'); $('formCard').classList.remove('hidden');
+});
+}
+</script>
+</body>
+</html>
